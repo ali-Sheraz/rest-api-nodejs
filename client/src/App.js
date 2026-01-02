@@ -15,6 +15,10 @@ import driverProfile from "./components/driver.component";
 import shipperProfile from "./components/shipper.component";
 import resetPassword from "./components/reset-user.component";
 import renewPassword from "./components/renew-psw.component";
+import Dashboard from "./components/dashboard.component";
+import Notifications from "./components/notifications.component";
+import Rating from "./components/rating.component";
+import SearchLoads from "./components/search-loads.component";
 // import LoginContextProvider from "./contexts/LoginContext";
 
 
@@ -64,24 +68,47 @@ class App extends Component {
                   </Navbar.Brand>
 
                   <Nav className="justify-content-end">
-                    <Nav>
-                      <Link to={"/"} className="nav-link">
-                        Create Account
-                      </Link>
-                    </Nav>
-                    { this.state.isLoggedIn
-                      ? (
-                        <Nav >
-                          <Link to={"/login"} className="nav-link"  onClick={this.handleLogoutClick}>
-                            Sign out
+                    {!this.state.isLoggedIn && !localStorage.getItem("token") ? (
+                      <>
+                        <Nav>
+                          <Link to={"/"} className="nav-link">
+                            Create Account
                           </Link>
                         </Nav>
-                      ) : (
                         <Nav>
                           <Link to={"/login"} className="nav-link" onClick={this.handleLoginClick}>
                             Sign in
                           </Link>
                         </Nav>
+                      </>
+                    ) : (
+                      <>
+                        <Nav>
+                          <Link to={"/dashboard"} className="nav-link">
+                            Dashboard
+                          </Link>
+                        </Nav>
+                        <Nav>
+                          <Link to={"/search"} className="nav-link">
+                            Search Loads
+                          </Link>
+                        </Nav>
+                        <Nav>
+                          <Link to={"/notifications"} className="nav-link">
+                            Notifications
+                          </Link>
+                        </Nav>
+                        <Nav>
+                          <Link to={localStorage.getItem("role") === "driver" ? "/driver" : "/shipper"} className="nav-link">
+                            Profile
+                          </Link>
+                        </Nav>
+                        <Nav>
+                          <Link to={"/login"} className="nav-link" onClick={this.handleLogoutClick}>
+                            Sign out
+                          </Link>
+                        </Nav>
+                      </>
                     )}
                   </Nav>
                 
@@ -101,6 +128,10 @@ class App extends Component {
                       <Route path="/shipper" component={shipperProfile} />
                       <Route path="/reset" component={resetPassword} />
                       <Route path="/api/resetpassword/auth/:token" component={renewPassword} />
+                      <Route path="/dashboard" component={Dashboard} />
+                      <Route path="/notifications" component={Notifications} />
+                      <Route path="/rating/:loadId?" component={Rating} />
+                      <Route path="/search" component={SearchLoads} />
                     </Switch>
                   </div>
                 </Col>

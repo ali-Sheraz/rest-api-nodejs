@@ -13,10 +13,12 @@ let loadSchema = new Schema({
     type:  String
   },
   status: {
-    type: String
+    type: String,
+    default: 'POSTED'
   },
   state: {
-    type: String
+    type: String,
+    default: 'New'
   },
   dimensions: {
     type: Object,
@@ -24,7 +26,33 @@ let loadSchema = new Schema({
   },
   payload: {
     type: Number
-  }
+  },
+  pickupLocation: {
+    type: String
+  },
+  deliveryLocation: {
+    type: String
+  },
+  description: {
+    type: String
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now
+  },
+  updatedAt: {
+    type: Date,
+    default: Date.now
+  },
+  history: [{
+    status: String,
+    state: String,
+    timestamp: {
+      type: Date,
+      default: Date.now
+    },
+    note: String
+  }]
 }, {
     collection: 'loads'
   })
