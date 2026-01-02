@@ -12,6 +12,10 @@ const userRoute = require('./routes/user.route');
       loadRoute = require('./routes/load.route');
       pswResetRoute = require('./routes/pswreset.route');
       imgRoute = require('./routes/images.route');
+      dashboardRoute = require('./routes/dashboard.route');
+      notificationRoute = require('./routes/notification.route');
+      ratingRoute = require('./routes/rating.route');
+      searchRoute = require('./routes/search.route');
 
 // Connecting mongoDB Database
 mongoose.Promise = global.Promise;
@@ -42,6 +46,10 @@ app.use('/api/shipper', shipperRoute);
 app.use('/api/load', loadRoute);
 app.use('/api/resetpassword', pswResetRoute);
 app.use('/api/user/image', imgRoute);
+app.use('/api/dashboard', dashboardRoute);
+app.use('/api/notifications', notificationRoute);
+app.use('/api/ratings', ratingRoute);
+app.use('/api/search', searchRoute);
 
 // PORT
 const port = process.env.PORT || 4000;
@@ -51,7 +59,9 @@ const server = app.listen(port, () => {
 
 // 404 Error
 app.use((req, res, next) => {
-  next(createError(404));
+  const err = new Error('Not Found');
+  err.statusCode = 404;
+  next(err);
 });
 
 app.use(function (err, req, res, next) {
